@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: smart-lost-found-matcher
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    healthCheckPath: /api/health
+    disk:
+      name: lost-found-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_PATH
+        value: /var/data/lost_found.db
+      - key: PYTHON_VERSION
+        value: 3.12.8

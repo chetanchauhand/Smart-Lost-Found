@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A practical community lost and found board.">
+  <title>Foundry — Lost & Found</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Foundry home">
+        <span class="brand-mark">f.</span>
+        <span>foundry<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="active" href="#board">Community board</a>
+        <a href="#how-it-works">How it works</a>
+      </nav>
+      <button class="button button-dark nav-report" data-open-form>＋ Report an item</button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> THE COMMUNITY LOST & FOUND</div>
+          <h1>Lost something?<br><span>Let’s bring it back.</span></h1>
+          <p class="hero-intro">A little help goes a long way. Share what you’ve lost or found, and let the right people find their way to each other.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" data-open-form data-report-type="lost">I lost something <span>↗</span></button>
+            <button class="button button-outline" data-open-form data-report-type="found">I found something <span>↗</span></button>
+          </div>
+          <div class="trust-note"><span class="avatar-stack"><i>R</i><i>A</i><i>M</i></span><span>A community works better when we look out for each other.</span></div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of a found item">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-note note-top">GOOD THINGS<br>FIND THEIR WAY</div>
+          <div class="found-object"><div class="object-shine"></div><div class="object-screen"></div><div class="object-button"></div></div>
+          <div class="art-label"><span class="label-check">✓</span><span><b>One less thing to worry about.</b><small>That’s the idea.</small></span></div>
+          <div class="spark spark-one">✳</div><div class="spark spark-two">✦</div>
+        </div>
+      </section>
+
+      <section class="stats-row" aria-label="Community statistics">
+        <div class="stat-intro"><span class="stat-kicker">THE BOARD, RIGHT NOW</span><b>Small acts. Real impact.</b></div>
+        <div class="stat"><span class="stat-icon lost-icon">↗</span><div><strong id="lostCount">—</strong><small>Items lost</small></div></div>
+        <div class="stat"><span class="stat-icon found-icon">⌕</span><div><strong id="foundCount">—</strong><small>Items found</small></div></div>
+        <div class="stat"><span class="stat-icon match-icon">✳</span><div><strong id="matchedCount">—</strong><small>Potential matches</small></div></div>
+      </section>
+
+      <section class="board-section" id="board">
+        <div class="section-heading">
+          <div><span class="section-kicker">THE COMMUNITY BOARD</span><h2>Let’s find what’s missing.</h2><p>Browse recent reports from around your community.</p></div>
+          <button class="button button-dark desktop-report" data-open-form>＋ Post a report</button>
+        </div>
+        <div class="toolbar">
+          <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search an item, place or detail…" aria-label="Search reports"></label>
+          <select id="typeFilter" aria-label="Filter by report type"><option value="">All reports</option><option value="lost">Lost items</option><option value="found">Found items</option></select>
+          <select id="categoryFilter" aria-label="Filter by category"><option value="">All categories</option><option>Electronics</option><option>Keys</option><option>Bags</option><option>Clothing</option><option>Documents</option><option>Accessories</option><option>Other</option></select>
+        </div>
+        <div class="board-meta"><span id="resultCount">Loading community reports…</span><span class="live-indicator"><i></i> Updated just now</span></div>
+        <div class="report-grid" id="reportGrid"><div class="loading-state">Gathering the latest reports…</div></div>
+        <div class="empty-state hidden" id="emptyState"><div class="empty-icon">⌕</div><h3>Nothing here just yet.</h3><p>Try a different search, or be the first to add a report.</p><button class="text-button" data-open-form>Post a report ↗</button></div>
+      </section>
+
+      <section class="how-section" id="how-it-works">
+        <div><span class="section-kicker">A SIMPLE WAY TO HELP</span><h2>From missing to<br>back where it belongs.</h2></div>
+        <div class="steps">
+          <article><span>01</span><h3>Share the details</h3><p>Post a quick description, category and where the item was last seen.</p></article>
+          <article><span>02</span><h3>Let the matcher work</h3><p>Our matching engine compares reports and highlights promising leads.</p></article>
+          <article><span>03</span><h3>Make the connection</h3><p>Reach out to the reporter and arrange a safe way to verify and return it.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer><a class="brand footer-brand" href="/"><span class="brand-mark">f.</span><span>foundry<span class="brand-dot">.</span></span></a><span>Made for the moments when community matters.</span><span>© 2026 Foundry Community Board</span></footer>
+  </div>
+
+  <div class="modal-backdrop hidden" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head"><div><span class="section-kicker">ADD TO THE BOARD</span><h2 id="modalTitle">Share a report.</h2><p>Clear details help the right person recognise an item.</p></div><button class="close-modal" id="closeModal" aria-label="Close">×</button></div>
+      <form id="reportForm">
+        <div class="form-toggle"><button type="button" class="toggle-option selected" data-kind="lost">I lost it</button><button type="button" class="toggle-option" data-kind="found">I found it</button></div>
+        <input type="hidden" id="reportType" value="lost">
+        <div class="form-grid">
+          <label>Item name<input id="itemName" maxlength="80" required placeholder="e.g. Navy blue backpack"></label>
+          <label>Category<select id="itemCategory" required><option value="">Choose category</option><option>Electronics</option><option>Keys</option><option>Bags</option><option>Clothing</option><option>Documents</option><option>Accessories</option><option>Other</option></select></label>
+          <label class="full-field">Location<input id="itemLocation" maxlength="100" required placeholder="e.g. Library, second floor"></label>
+          <label class="full-field">Description<textarea id="itemDescription" maxlength="600" rows="3" required placeholder="Colour, brand, distinctive details, or when you saw it…"></textarea></label>
+          <label>Your name<input id="reporterName" maxlength="60" required placeholder="Name"></label>
+          <label>Contact details<input id="contact" maxlength="120" required placeholder="Email or phone"></label>
+        </div>
+        <p class="privacy-hint">Only share contact details you’re comfortable making visible to other board users.</p>
+        <p class="form-message" id="formMessage" role="status"></p>
+        <div class="modal-actions"><button type="button" class="button button-outline" id="cancelModal">Cancel</button><button type="submit" class="button button-primary" id="submitReport">Publish report <span>↗</span></button></div>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
